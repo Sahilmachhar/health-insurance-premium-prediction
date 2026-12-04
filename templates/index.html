@@ -1,0 +1,875 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Insurance Premium Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1f2933 0%, #111827 50%, #0f172a 100%);
+            --primary: #4f46e5;
+            --primary-soft: rgba(79, 70, 229, 0.12);
+            --accent: #10b981;
+            --danger: #ef4444;
+            --card-bg: #0b1220;
+            --card-border: #1f2937;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --input-bg: #020617;
+            --input-border: #1f2937;
+            --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.8);
+            --radius-lg: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex;
+        }
+
+        /* Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .topbar {
+                border-radius: 0 0 20px 20px;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            padding: 24px 22px;
+            backdrop-filter: blur(26px);
+            background: radial-gradient(circle at top left, rgba(79,70,229,0.3), transparent 55%)
+                        radial-gradient(circle at bottom, rgba(16,185,129,0.18), transparent 55%);
+            border-right: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: radial-gradient(circle at 20% 20%, #a5b4fc, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(79,70,229,0.5);
+        }
+
+        .brand-text-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .brand-text-subtitle {
+            font-size: 12px;
+            color: #d1d5db;
+        }
+
+        .sidebar-section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+
+        .nav-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .nav-item {
+            margin-bottom: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 13px;
+            color: #e5e7eb;
+            transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+        }
+
+        .nav-link span.icon {
+            font-size: 16px;
+        }
+
+        .nav-link.active {
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.7);
+        }
+
+        .nav-link:hover {
+            background: rgba(15, 23, 42, 0.8);
+            transform: translateY(-1px);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 11px;
+            color: #9ca3af;
+            border-top: 1px dashed rgba(148, 163, 184, 0.4);
+            padding-top: 12px;
+        }
+
+        /* Main area */
+        .main {
+            padding: 22px 26px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: radial-gradient(circle at top left, rgba(79,70,229,0.35), transparent 50%),
+                        radial-gradient(circle at bottom right, rgba(16,185,129,0.2), transparent 50%),
+                        rgba(15, 23, 42, 0.95);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .topbar-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .topbar-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .topbar-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .topbar-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: #e5e7eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        /* Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: radial-gradient(circle at top left, rgba(79,70,229,0.3), transparent 60%),
+                        radial-gradient(circle at bottom right, rgba(15,23,42,0.9), rgba(15,23,42,0.95));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: var(--shadow-soft);
+            padding: 18px 18px 20px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .chip {
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+        }
+
+        /* Form */
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 14px;
+        }
+
+        @media (max-width: 800px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+
+        .label-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            inset-block: 0;
+            left: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 9px 10px;
+            padding-left: 28px;
+            border-radius: 11px;
+            border: 1px solid var(--input-border);
+            background: rgba(15, 23, 42, 0.85);
+            color: #e5e7eb;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        input::placeholder {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.7);
+            background: #020617;
+        }
+
+        .btn-row {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-submit {
+            flex: 1;
+            padding: 11px 16px;
+            border-radius: 999px;
+            border: none;
+            background: radial-gradient(circle at 0 0, #a5b4fc, #4f46e5);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.7);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 22px 50px rgba(79, 70, 229, 0.85);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+            box-shadow: 0 14px 30px rgba(79, 70, 229, 0.6);
+        }
+
+        .btn-secondary {
+            padding: 9px 14px;
+            font-size: 12px;
+            border-radius: 999px;
+            border: 1px dashed rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.8);
+            color: #e5e7eb;
+            cursor: pointer;
+        }
+
+        .btn-secondary.full-width {
+            width: 100%;
+            justify-content: center;
+            display: inline-flex;
+            margin-top: 10px;
+        }
+
+        /* Result card */
+        .result-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-main {
+            padding: 14px 14px 16px;
+            background: radial-gradient(circle at top left, var(--primary-soft), transparent 60%),
+                        rgba(15, 23, 42, 0.95);
+            border-radius: 16px;
+            border: 1px solid rgba(79, 70, 229, 0.5);
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .result-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .result-tag {
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.8);
+            color: #bbf7d0;
+        }
+
+        .result-tag.error {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.85);
+            color: #fecaca;
+        }
+
+        .result-value {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .result-subtext {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .result-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px dashed rgba(148, 163, 184, 0.5);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .pill {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(31, 41, 55, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            color: #d1d5db;
+        }
+
+        .info-list {
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .info-list li {
+            margin-bottom: 4px;
+        }
+
+        .info-emphasis {
+            color: #e5e7eb;
+            font-weight: 500;
+        }
+
+        /* Risk factors guide */
+        .guide-section {
+            margin-top: 14px;
+            padding: 12px 12px 10px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+        }
+
+        .guide-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .guide-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 800px) {
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .guide-card {
+            padding: 8px 9px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            font-size: 11px;
+        }
+
+        .guide-card-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .guide-badges {
+            margin-top: 3px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .guide-badge {
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(75, 85, 99, 0.9);
+            background: rgba(17, 24, 39, 0.9);
+        }
+
+        /* Saved scenarios placeholder */
+        .section-heading {
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .small-muted {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .coming-soon-box {
+            margin-top: 6px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px dashed rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            font-size: 11px;
+        }
+
+        .coming-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(79, 70, 229, 0.15);
+            border: 1px solid rgba(129, 140, 248, 0.7);
+            font-size: 10px;
+            margin-bottom: 4px;
+            color: #c7d2fe;
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div>
+                <div class="brand-text-title">HealthPredict</div>
+                <div class="brand-text-subtitle">Insurance Premium Analytics</div>
+            </div>
+        </div>
+
+        <div>
+            <div class="sidebar-section-title">Overview</div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" onclick="scrollToSection('top')">
+                        <span class="icon">📊</span>
+                        <span>Premium Predictor</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="scrollToSection('saved-scenarios-section')">
+                        <span class="icon">💾</span>
+                        <span>Saved Scenarios (coming soon)</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="sidebar-section-title">Insights</div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="scrollToSection('risk-guide')">
+                        <span class="icon">💡</span>
+                        <span>Risk Factors Guide</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <div>🔐 Your data is processed locally in this demo.</div>
+            <div>Use realistic ranges for the most accurate estimate.</div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" id="top">
+        <!-- Top bar -->
+        <div class="topbar">
+            <div class="topbar-main">
+                <div class="topbar-title">Health Insurance Premium Dashboard</div>
+                <div class="topbar-subtitle">
+                    Estimate personalized premium based on your profile & health details.
+                </div>
+            </div>
+            <div class="topbar-badges">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Live ML Model
+                </div>
+                <div class="badge">
+                    🌲 Random Forest Regression · Trained on historical data
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content-grid">
+            <!-- Left: Form card -->
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Enter Member Details</div>
+                        <div class="card-subtitle">
+                            Fill in all fields to generate an estimate. All features used by the model are shown below.
+                        </div>
+                    </div>
+                    <div class="chip">ML Input Features: {{ feature_names|length }}</div>
+                </div>
+
+                <form id="predict-form" action="/predict" method="POST">
+                    {% for feature in feature_names %}
+                    <div class="form-group">
+                        <label for="{{ feature }}">
+                            {{ feature.replace('_', ' ').title() }}
+                        </label>
+                        <div class="label-hint">
+                            {% if 'age' in feature.lower() %}
+                                Enter age in years
+                            {% elif 'bmi' in feature.lower() %}
+                                Example: 24.8
+                            {% elif 'children' in feature.lower() %}
+                                Number of dependents
+                            {% elif 'region' in feature.lower() %}
+                                Example: southeast / northwest
+                            {% elif 'smoker' in feature.lower() %}
+                                Example: yes / no
+                            {% else %}
+                                Model feature input
+                            {% endif %}
+                        </div>
+
+                        <div class="input-wrapper">
+                            <span class="input-prefix">
+                                {% if 'age' in feature.lower() or 'bmi' in feature.lower() or 'children' in feature.lower() %}
+                                    #
+                                {% else %}
+                                    ✨
+                                {% endif %}
+                            </span>
+                            <input type="text"
+                                   id="{{ feature }}"
+                                   name="{{ feature }}"
+                                   placeholder="Enter {{ feature.replace('_', ' ') }}"
+                                   {% if input_data and input_data.get(feature) %}
+                                       value="{{ input_data[feature] }}"
+                                   {% endif %}
+                                   required>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn-submit">
+                            <span>⚙️ Run Premium Prediction</span>
+                        </button>
+                        <!-- Custom reset that actually clears all state -->
+                        <button type="button" class="btn-secondary" onclick="clearForm()">
+                            Reset fields
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right: Result & info -->
+            <section class="card result-card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Prediction Summary</div>
+                        <div class="card-subtitle">
+                            View the latest premium estimate and model notes.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-main">
+                    <div class="result-header">
+                        <div class="result-title">
+                            {% if prediction_text %}
+                                {% if 'Error' in prediction_text %}
+                                    Error in Prediction
+                                {% else %}
+                                    Latest Premium Estimate
+                                {% endif %}
+                            {% else %}
+                                Ready for Prediction
+                            {% endif %}
+                        </div>
+                        <div class="result-tag {% if prediction_text and 'Error' in prediction_text %}error{% endif %}">
+                            {% if prediction_text %}
+                                {% if 'Error' in prediction_text %}
+                                    ⚠️ Check your inputs
+                                {% else %}
+                                    ✅ Random Forest prediction
+                                {% endif %}
+                            {% else %}
+                                ⏳ Awaiting input
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="result-value" id="prediction-text-inner">
+                        {% if prediction_text %}
+                            {{ prediction_text }}
+                        {% else %}
+                            No prediction yet
+                        {% endif %}
+                    </div>
+
+                    <div class="result-subtext">
+                        {% if prediction_text %}
+                            This value is generated by a trained Random Forest regression model using your current inputs.
+                        {% else %}
+                            Submit the form on the left to see your estimated insurance premium.
+                        {% endif %}
+                    </div>
+
+                    <div class="pill-row">
+                        <div class="pill">Supervised ML</div>
+                        <div class="pill">Random Forest Regressor</div>
+                        <div class="pill">Feature encoded</div>
+                        <div class="pill">Python · Flask · NumPy</div>
+                    </div>
+                </div>
+
+                <div class="result-note">
+                    <div style="font-weight: 500; margin-bottom: 4px;">ℹ️ Important Disclaimer</div>
+                    <p>
+                        This dashboard provides an <span class="info-emphasis">estimated premium</span> based on historical
+                        patterns learned by a Random Forest regression model. It is not a final quote and should not be treated as
+                        financial or medical advice.
+                    </p>
+                    <ul class="info-list">
+                        <li>Always confirm premiums with an official insurance provider.</li>
+                        <li>Use consistent units (e.g., age in years, BMI as a numeric value).</li>
+                        <li>For categorical fields (like smoker, region), spell values consistently.</li>
+                    </ul>
+                </div>
+
+                <!-- Risk Factors Guide -->
+                <div class="guide-section" id="risk-guide">
+                    <div class="guide-title">Risk Factors Guide</div>
+                    <div class="guide-subtitle">
+                        General impact of different features on health insurance premiums (conceptual, not exact rules).
+                    </div>
+                    <div class="guide-grid">
+                        <div class="guide-card">
+                            <div class="guide-card-title">👤 Age</div>
+                            <div>Higher age typically corresponds to higher expected health risk and therefore higher premiums.</div>
+                            <div class="guide-badges">
+                                <span class="guide-badge">18–30 · lower impact</span>
+                                <span class="guide-badge">31–50 · medium</span>
+                                <span class="guide-badge">51+ · higher impact</span>
+                            </div>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-card-title">🚭 Smoking status</div>
+                            <div>Being a smoker can significantly increase the premium compared to a non-smoker with similar profile.</div>
+                            <div class="guide-badges">
+                                <span class="guide-badge">Non-smoker · baseline</span>
+                                <span class="guide-badge">Smoker · higher premium</span>
+                            </div>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-card-title">⚖️ BMI (Body Mass Index)</div>
+                            <div>Very low or high BMI values can be associated with increased health risk and higher premiums.</div>
+                            <div class="guide-badges">
+                                <span class="guide-badge">&lt;18.5 · underweight</span>
+                                <span class="guide-badge">18.5–24.9 · normal</span>
+                                <span class="guide-badge">25–29.9 · overweight</span>
+                                <span class="guide-badge">30+ · obese</span>
+                            </div>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-card-title">🏡 Region & Dependents</div>
+                            <div>Some regions have higher healthcare costs. More dependents can increase total premium in family plans.</div>
+                            <div class="guide-badges">
+                                <span class="guide-badge">High-cost area</span>
+                                <span class="guide-badge">More dependents</span>
+                                <span class="guide-badge">Higher total premium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Scenarios placeholder -->
+                <div id="saved-scenarios-section">
+                    <div class="section-heading">Saved Scenarios</div>
+                    <div class="coming-soon-box">
+                        <div class="coming-badge">💾 Coming soon</div>
+                        <div>
+                            In a future version, you will be able to save different input combinations
+                            (e.g., “Current profile”, “After quitting smoking”) and compare their predicted premiums
+                            side by side to understand how changes affect cost.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function clearForm() {
+        // Go to home route to reset prediction and input_data as well
+        window.location.href = "/";
+    }
+</script>
+</body>
+</html>
